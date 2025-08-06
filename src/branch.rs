@@ -5,9 +5,9 @@ use serde_json::{from_str, to_string};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct BranchData {
-    name: String,
-    is_head: bool,
-    reference: String,
+    pub name: String,
+    pub is_head: bool,
+    pub reference: String,
 }
 
 impl BranchData {

@@ -10,8 +10,8 @@ use serde_json::{from_str, to_string};
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Author {
-    name: Option<String>,
-    email: Option<String>,
+    pub name: Option<String>,
+    pub email: Option<String>,
 }
 
 impl Author {
@@ -25,12 +25,12 @@ impl Author {
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct CommitData {
-    id: String,
-    msg: Option<String>,
-    timestamp: i64,
-    author: Author,
-    committer: Author,
-    parents: Vec<String>,
+    pub id: String,
+    pub msg: Option<String>,
+    pub timestamp: i64,
+    pub author: Author,
+    pub committer: Author,
+    pub parents: Vec<String>,
 }
 
 impl CommitData {
