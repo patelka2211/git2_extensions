@@ -1,5 +1,7 @@
 mod branch;
 mod commit;
 
-pub use branch::BranchExtensions;
-pub use commit::CommitExtensions;
+pub use crate::{
+    branch::{BranchData, BranchExtensions},
+    commit::{Author, CommitData, CommitExtensions},
+};
