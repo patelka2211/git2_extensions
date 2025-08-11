@@ -4,9 +4,11 @@ use std::{
 };
 
 use anyhow::Result;
-use git2::{Oid, Repository, Signature};
+use git2::{Oid, Signature};
 use serde::{Deserialize, Serialize};
 use serde_json::{from_str, to_string};
+
+use crate::ExtendedRepository;
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Author {
@@ -49,18 +51,9 @@ impl Display for CommitData {
     }
 }
 
-pub trait CommitExtensions {
-    fn get_commit_info(&self, commit_id: &Oid) -> Result<CommitData>;
-    fn get_commit_log(
-        &self,
-        starting_id: &Option<Oid>,
-        count: &Option<u8>,
-    ) -> Result<Vec<CommitData>>;
-}
-
-impl CommitExtensions for Repository {
-    fn get_commit_info(&self, commit_id: &Oid) -> Result<CommitData> {
-        let commit = self.find_commit(*commit_id)?;
+impl<'a> ExtendedRepository<'a> {
+    pub fn get_commit_info(&self, commit_id: &Oid) -> Result<CommitData> {
+        let commit = self.original_repository.find_commit(*commit_id)?;
 
         let msg = commit.message().map(|s| s.to_string());
         let timestamp = commit.time().seconds();
@@ -82,12 +75,12 @@ impl CommitExtensions for Repository {
         })
     }
 
-    fn get_commit_log(
+    pub fn get_commit_log(
         &self,
         start_from: &Option<Oid>,
         count: &Option<u8>,
     ) -> Result<Vec<CommitData>> {
-        let mut revwalk = self.revwalk()?;
+        let mut revwalk = self.original_repository.revwalk()?;
 
         match start_from {
             Some(id) => {

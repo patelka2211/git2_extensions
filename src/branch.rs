@@ -1,7 +1,9 @@
 use anyhow::Result;
-use git2::{BranchType, Repository};
+use git2::BranchType;
 use serde::{Deserialize, Serialize};
 use serde_json::{from_str, to_string};
+
+use crate::ExtendedRepository;
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct BranchData {
@@ -20,13 +22,9 @@ impl BranchData {
     }
 }
 
-pub trait BranchExtensions {
-    fn get_branch_list(&self, branch_type: &Option<BranchType>) -> Result<Vec<BranchData>>;
-}
-
-impl BranchExtensions for Repository {
-    fn get_branch_list(&self, branch_type: &Option<BranchType>) -> Result<Vec<BranchData>> {
-        let branches = self.branches(*branch_type)?;
+impl<'a> ExtendedRepository<'a> {
+    pub fn get_branch_list(&self, branch_type: &Option<BranchType>) -> Result<Vec<BranchData>> {
+        let branches = self.original_repository.branches(*branch_type)?;
 
         let mut vector = vec![];
 
